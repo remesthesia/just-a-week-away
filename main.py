@@ -76,6 +76,7 @@ class SubmitView(discord.ui.View):
 
     @discord.ui.button(label="Submit", style=ButtonStyle.success)
     async def submit(self, interaction: discord.Interaction, button: discord.ui.Button):
+        # TODO: idk
         await interaction.response.send_message("done", ephemeral=True)
 
     @discord.ui.button(label="Cancel", style=ButtonStyle.secondary)

@@ -1,7 +1,7 @@
 import os
 import dateparser
 import discord
-from discord import app_commands, TextStyle, Interaction
+from discord import app_commands, TextStyle, Interaction, ButtonStyle
 from discord._types import ClientT
 from discord.ext import commands
 from discord.ui import TextInput
@@ -68,6 +68,19 @@ class AnnouncementModal(discord.ui.Modal):
         self.channel = channel
 
     async def on_submit(self, interaction: Interaction):
-        await interaction.response.send_message(self.announcement_text, ephemeral=True)
+        await interaction.response.send_message(self.announcement_text, ephemeral=True, view=SubmitView())
+
+class SubmitView(discord.ui.View):
+    def __init__(self, **kwargs):
+        super().__init__(**kwargs)
+
+    @discord.ui.button(label="Submit", style=ButtonStyle.success)
+    async def submit(self, interaction: discord.Interaction, button: discord.ui.Button):
+        await interaction.response.send_message("done", ephemeral=True)
+
+    @discord.ui.button(label="Cancel", style=ButtonStyle.secondary)
+    async def cancel(self, interaction: discord.Interaction, button: discord.ui.Button):
+        self.stop()
+        await interaction.response.edit_message(content="Cancelled.", view=None)
 
 Client(command_prefix="!", intents=discord.Intents.all()).run(os.environ["TOKEN"])

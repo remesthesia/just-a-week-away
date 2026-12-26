@@ -4,5 +4,5 @@ class Func(Cog):
     def __init__(self, bot):
         self.bot = bot
 
-async def setup(bot):
+async def setup(bot) -> None:
     await bot.add_cog(Func(bot))

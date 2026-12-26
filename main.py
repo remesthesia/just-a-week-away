@@ -20,16 +20,16 @@ async def copy_guild_icon(guild: Guild) -> None:
 client = Client(command_prefix="!", intents=Intents.all())
 
 @client.event
-async def on_guild_join(guild: Guild):
+async def on_guild_join(guild: Guild) -> None:
     await copy_guild_icon(guild)
 
 @client.event
-async def on_guild_update(before: Guild, after: Guild):
+async def on_guild_update(before: Guild, after: Guild) -> None:
     if before.icon != after.icon:
         await copy_guild_icon(after)
 
 @client.event
-async def on_ready():
+async def on_ready() -> None:
     for guild in client.guilds:
         await copy_guild_icon(guild)
 

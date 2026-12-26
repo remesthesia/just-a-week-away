@@ -23,7 +23,7 @@ class Func(Cog):
         await interaction.response.send_message(lang.CMD_SET_CONFIG_RESP.format(announcement_channel, timezone_name), ephemeral=True)
 
     # noinspection bad-argument-type,unresolved-references
-    @app_commands.command(name=lang.CMD_GET_CONFIG_NAME,description=lang.CMD_GET_CONFIG_NAME)
+    @app_commands.command(name=lang.CMD_GET_CONFIG_NAME,description=lang.CMD_GET_CONFIG_DESC)
     @app_commands.guild_only()
     async def get_config(self, interaction: Interaction) -> None:
         config = db.get_config(interaction.guild.id)

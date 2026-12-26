@@ -14,6 +14,7 @@ class Func(Cog):
     async def set_config(self, interaction: Interaction, announcement_channel: TextChannel | None = None, timezone_name: str | None = None) -> None:
         db.set_config(interaction.guild.id, announcement_channel.id if announcement_channel is not None else None, timezone_name)
 
+        # We get here to ensure that the values were stored in the database
         config = db.get_config(interaction.guild.id)
 
         announcement_channel = (interaction.guild.get_channel(config[0]).mention if config[0] is not None else None)

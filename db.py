@@ -1,4 +1,5 @@
 import sqlite3
+from typing import List, Tuple
 from zoneinfo import available_timezones
 
 VALID_TIMEZONES = sorted(available_timezones())
@@ -14,24 +15,52 @@ db.execute("""CREATE TABLE IF NOT EXISTS participants (
             guild_id INTEGER NOT NULL,
             user_id INTEGER NOT NULL,
             message_id INTEGER NOT NULL,
-            response TEXT,
+            target_user_id INTEGER,
             PRIMARY KEY (guild_id, user_id)
     )"""
 )
 
-def get_participant(guild_id: int, user_id: int) -> tuple[int, str] | None:
+
+def get_participants(guild_id: int) -> List[int]:
     with db:
         cursor = db.cursor()
-        cursor.execute("SELECT message_id, response FROM participants where guild_id = ? AND user_id = ?",  (guild_id, user_id))
+        cursor.execute("SELECT user_id FROM participants WHERE guild_id = ?",  (guild_id,))
+
+        row = cursor.fetchall()
+        return row
+
+def get_participant(guild_id: int, user_id: int) -> tuple[int | None, int | None] | None:
+    with db:
+        cursor = db.cursor()
+        if guild_id is Tuple:
+            print("HElp")
+
+        print(type(user_id))
+        cursor.execute("SELECT message_id FROM participants WHERE guild_id = ? AND user_id = ?",  (guild_id, user_id))
+        row = cursor.fetchone()
+        message_id = row[0] if row is not None else None
+
+        cursor.execute(
+            "SELECT target_user_id FROM participants where guild_id = ? AND user_id = ?",
+            (guild_id, user_id))
 
         row = cursor.fetchone()
-        return (row[0], row[1]) if row is not None else None
+        target_user_id = row[0] if row is not None else None
 
-def set_participant_message(guild_id: int, user_id: int, message_id) -> tuple[int, str] | None:
+        return message_id, target_user_id
+
+def set_participant(guild_id: int, user_id: int, message_id):
     with db:
         db.execute(
             "INSERT OR REPLACE INTO participants VALUES (?, ?, ?, ?)",
             (guild_id, user_id, message_id, None)
+        )
+
+def set_participant_target(guild_id: int, user_id: int, message_id, target_user_id):
+    with db:
+        db.execute(
+            "INSERT OR REPLACE INTO participants VALUES (?, ?, ?, ?)",
+            (guild_id, user_id, message_id, target_user_id)
         )
 
 
